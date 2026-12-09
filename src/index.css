@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-black: #050505;
+  --color-royal-black: #0B0B0B;
+  --color-metallic-gold: #D4A52C;
+  --color-champagne-gold: #E8C766;
+  --color-antique-gold: #A77B24;
+  --color-warm-ivory: #F8F3E9;
+  --color-charcoal: #242424;
+  --color-soft-beige: #E9DDC8;
+
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-jost: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #F8F3E9;
+    font-family: var(--font-jost);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050505;
+    color: #F8F3E9;
+    font-family: var(--font-jost);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-urdu), var(--font-jost);
+    line-height: 2;
+  }
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+
+.font-jost {
+  font-family: var(--font-jost);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #E8C766 0%, #D4A52C 45%, #A77B24 75%, #E8C766 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-stroke-text {
+  -webkit-text-stroke: 1px rgba(212, 165, 44, 0.55);
+  color: transparent;
+}
+
+.gold-stroke-text:hover {
+  -webkit-text-stroke: 1px #E8C766;
+  color: rgba(212, 165, 44, 0.14);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 38s linear infinite;
+}
+
+html[dir="rtl"] .animate-marquee {
+  animation: marqueeScrollRtl 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes whatsappGentleBounce {
+  0%, 86%, 100% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-7px);
+  }
+  94% {
+    transform: translateY(0);
+  }
+  97% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-whatsapp-bounce {
+  animation: whatsappGentleBounce 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-whatsapp-bounce {
+    animation: none !important;
+  }
+}
+
+/* Custom hairline scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242424;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A77B24;
+}

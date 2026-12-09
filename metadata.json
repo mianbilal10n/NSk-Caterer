@@ -1,0 +1,6 @@
+{
+  "name": "NSK Caterers & Event Planner",
+  "description": "Luxury Pakistani catering, royal hospitality, and bespoke event planning by NSK Caterers & Event Planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
